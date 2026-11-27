@@ -1,0 +1,11 @@
+# GitHub に送らないファイルの一覧（PC の中にだけ残る）
+
+# 個人的なメモ
+アイデアメモ.md
+面接メモ.md
+進捗メモ.md
+勉強メモ.md
+
+# Windows / OneDrive が勝手に作るファイル
+desktop.ini
+Thumbs.db

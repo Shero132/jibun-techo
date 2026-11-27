@@ -1,0 +1,16 @@
+{
+  "name": "じぶん手帳",
+  "short_name": "じぶん手帳",
+  "description": "Todo・今日のタスク・カレンダー・ジャーナル・家計簿・筋トレ・メモをひとつにまとめた自己管理アプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ee",
+  "theme_color": "#f6f3ee",
+  "lang": "ja",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
