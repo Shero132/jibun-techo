@@ -260,6 +260,47 @@ main { max-width: 560px; margin: 0 auto; padding: 4px 14px 0; }
 .mood-line { font-weight: 700; margin: 4px 0; }
 .journal-view { white-space: pre-wrap; word-break: break-word; background: var(--field); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
 
+/* ---- 週間カレンダー・くりかえし ---- */
+.cal-seg { margin: 2px 0 12px; }
+.seg.three { grid-template-columns: repeat(3, 1fr); }
+.seg.three button { font-size: 13.5px; padding: 8px 4px; }
+.wk-list { display: flex; flex-direction: column; }
+.wk-day {
+  display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left;
+  padding: 10px 8px; border-bottom: 1px solid var(--line); border-radius: 12px;
+}
+.wk-day:last-child { border-bottom: none; }
+.wk-day.today { background: var(--accent-soft); border-bottom-color: transparent; }
+.wk-date { flex: none; width: 34px; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.wk-date b { font-size: 18px; }
+.wk-date small { font-size: 11px; color: var(--sub); font-weight: 700; }
+.wk-day.sun .wk-date { color: #d0776e; }
+.wk-day.sat .wk-date { color: #6a93c6; }
+.wk-day.today .wk-date b { color: var(--accent-dark); }
+.wk-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 2px; }
+.wk-line { display: flex; gap: 6px; align-items: baseline; font-size: 13.5px; word-break: break-word; }
+.wk-line small { font-size: 11px; color: var(--orange); font-weight: 700; margin-left: 5px; }
+.wk-line.done span:last-child { text-decoration: line-through; color: var(--sub); }
+.wk-line.note { color: #8a6d3b; }
+.wk-ic { flex: none; width: 18px; text-align: center; font-size: 12px; }
+.wk-time { color: var(--blue); margin-right: 5px; }
+.wk-empty { color: #cfc7bb; font-size: 13px; }
+.tag.rep { background: #f4ecdf; color: #9a7a4c; }
+.note-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.note-chip { background: #fbf3e4; color: #8a6d3b; border-radius: 10px; padding: 5px 10px; font-size: 13.5px; font-weight: 600; }
+.wd-chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.wd-chip { position: relative; }
+.wd-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.wd-chip span {
+  display: grid; place-items: center; height: 40px; border-radius: 12px;
+  background: #fff; border: 2px solid var(--line); font-weight: 700; color: var(--sub); cursor: pointer;
+}
+.wd-chip.sun span { color: #d0776e; }
+.wd-chip.sat span { color: #6a93c6; }
+.wd-chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.field .link { align-self: flex-start; padding: 2px 0; font-size: 13px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
 /* ---- 家計簿 ---- */
 .money-big { font-size: 32px; font-weight: 700; letter-spacing: 0.01em; }
 .bar { height: 10px; background: #f1ece4; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }

@@ -72,6 +72,53 @@
   go('memo');
   submit('addMemo', { text: '<img src=x onerror=alert(1)>' });
   ok('入力した記号がそのまま文字として出る', !document.querySelector('.memo img'));
+  // ---- くりかえし ----
+  ok('くりかえしタスクが今日に自動で入る', DB.days[t].tasks.filter(x => x.repeatId === 'r1').length === 1);
+  const r2todos = () => DB.todos.filter(x => x.repeatId === 'r2');
+  ok('課題が締切の前からTodoに入る', r2todos().length === 1 && r2todos()[0].due === addDays(t, 3) && r2todos()[0].genre === '課題');
+  render(); render();
+  ok('何度表示しても二重に入らない', r2todos().length === 1 && DB.days[t].tasks.filter(x => x.repeatId === 'r1').length === 1);
+  ui.day = t;
+  go('today');
+  const rt =DB.days[t].tasks.find(x => x.repeatId === 'r1');
+  click(`[data-act="deleteTask"][data-id="${rt.id}"]`);
+  render();
+  ok('消したくりかえしタスクは戻ってこない', !DB.days[t].tasks.some(x => x.repeatId === 'r1'));
+  ok('くりかえしタスクは前日から引き継がない', !carryCandidates(t).some(x => x.repeatId));
+  ok('メモだけのくりかえしが今日のページに出る', [...document.querySelectorAll('.note-chip')].some(e => e.textContent.includes('燃えるゴミの日')));
+  // 週間カレンダー
+  go('calendar');
+  click('[data-act="calMode"][data-v="week"]');
+  const wk = [...document.querySelectorAll('.wk-day')];
+  const wkRow = d => wk.find(e => e.dataset.date === d);
+  ok('週間カレンダーに7日分出る', wk.length === 7 && wk.some(e => e.dataset.date === t));
+  ok('週間カレンダーに今日のくりかえしが出る', wkRow(t).textContent.includes('寝る前に部屋を整える') && wkRow(t).textContent.includes('燃えるゴミの日'));
+  click('[data-act="weekMove"][data-n="7"]');
+  ok('次の週に移動できる', ui.calWeek === addDays(weekStart(t), 7) && document.querySelector('[data-act="weekThis"]'));
+  click('[data-act="weekThis"]');
+  // 画面からくりかえしの課題を追加（今日が締切）
+  click('[data-act="newRepeat"]');
+  const rf = document.querySelector('[data-submit="saveRepeat"]');
+  click('[data-act="repeatKind"][data-v="kadai"]');
+  ok('課題を選ぶとTodoの設定が出る', !document.querySelector('#kadai-opts').hidden);
+  submit('saveRepeat', { title: '曜日なしの課題' });
+  ok('曜日を選ばないと保存されない', !DB.repeats.some(r => r.title === '曜日なしの課題'));
+  rf.querySelector(`[name="days"][value="${parseYmd(t).getDay()}"]`).checked = true;
+  submit('saveRepeat', { title: 'ゼミの週報', lead: '2' });
+  const zr = DB.repeats.find(r => r.title === 'ゼミの週報');
+  const zt = DB.todos.find(x => x.repeatId === (zr && zr.id) && x.due === t);
+  ok('締切が今日の課題はTodoと今日のタスクの両方に入る', zr && zr.kind === 'kadai' && zt && DB.days[t].tasks.some(x => x.todoId === zt.id));
+  ok('週間カレンダーに登録したくりかえしが出る', [...document.querySelectorAll('[data-act="editRepeat"]')].some(e => e.textContent.includes('ゼミの週報')));
+  go('today');
+  click(`[data-act="toggleTask"][data-id="${DB.days[t].tasks.find(x => x.todoId === zt.id).id}"]`);
+  ok('くりかえしの課題を達成するとTodoも完了', zt.done === true);
+  // 毎日にするボタン
+  go('calendar');
+  click('[data-act="newRepeat"]');
+  click('[data-act="repeatAllDays"]');
+  submit('saveRepeat', { title: '日記を書く' });
+  const dr = DB.repeats.find(r => r.title === '日記を書く');
+  ok('「毎日にする」で7曜日すべて', dr && dr.days.length === 7 && dr.kind === 'task' && DB.days[t].tasks.some(x => x.repeatId === dr.id));
   // 保存されているか
   const saved = JSON.parse(localStorage.getItem('jibun-techo-v1'));
   ok('すべて保存されている', saved.money.length === DB.money.length && saved.todos.length === DB.todos.length);

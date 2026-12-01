@@ -50,7 +50,7 @@ function todoItem(t) {
       <button class="check ${t.done ? 'on' : ''}" data-act="toggleTodo" data-id="${t.id}" aria-label="完了"></button>
       <div class="item-main" data-act="editTodo" data-id="${t.id}">
         <div class="item-title">${esc(t.title)}</div>
-        <div class="item-meta"><span class="tag">${esc(t.genre)}</span>${dueLabel(t)}</div>
+        <div class="item-meta"><span class="tag">${esc(t.genre)}</span>${t.repeatId ? '<span class="tag rep">🔁 毎週</span>' : ''}${dueLabel(t)}</div>
       </div>
       ${right}
     </div>`;

@@ -33,6 +33,15 @@ function taskResultRow(t, date) {
 }
 
 function renderCalendar() {
+  const seg = `
+    <div class="seg cal-seg">
+      <button class="${ui.calMode === 'month' ? 'on' : ''}" data-act="calMode" data-v="month">月</button>
+      <button class="${ui.calMode === 'week' ? 'on' : ''}" data-act="calMode" data-v="week">週</button>
+    </div>`;
+  return seg + (ui.calMode === 'week' ? renderWeek() : renderMonth());
+}
+
+function renderMonth() {
   const ym = ui.calMonth;
   const [y, m] = ym.split('-').map(Number);
   const startW = new Date(y, m - 1, 1).getDay();

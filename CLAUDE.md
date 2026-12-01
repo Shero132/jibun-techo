@@ -12,7 +12,7 @@ LoLのアプリ（LoL上達ノート）は別のプロジェクトとして、�
 
 ## 作り
 - ビルド不要の素の HTML / CSS / JavaScript。`index.html` をダブルクリックでも動く。
-- 機能ごとにファイルを分けている：`js/core.js`（共通）, `js/store.js`（保存）, `js/today.js`, `js/todo.js`, `js/calendar.js`, `js/money.js`, `js/memo.js`, `js/settings.js`, `js/main.js`（画面切り替え・起動）。
+- 機能ごとにファイルを分けている：`js/core.js`（共通）, `js/store.js`（保存）, `js/today.js`, `js/todo.js`, `js/calendar.js`, `js/repeat.js`（くりかえし・週間カレンダー）, `js/money.js`, `js/memo.js`, `js/settings.js`, `js/main.js`（画面切り替え・起動）。
 - データは端末の localStorage（キー `jibun-techo-v1`）にだけ保存。サーバーには送らない。お金のかかる仕組み（有料API・有料サーバー）は使わない。
 - iPhone ではホーム画面に追加して使う（`manifest.webmanifest`, `sw.js`）。JS/CSS のファイルを増やしたら `sw.js` の `FILES` にも追加し、`CACHE` の番号を上げる。
 - 見た目はシンプルでやさしい雰囲気（色は `style.css` の `:root` にまとめてある）。

@@ -15,6 +15,7 @@ function defaultData() {
     events: [],     // カレンダーの予定 { id, date, time, title }
     money: [],      // 家計簿 { id, date, kind:'out'|'in', cat, amount, memo, createdAt }
     memos: [],      // メモ { id, text, done, createdAt }
+    repeats: [],    // くりかえし { id, title, kind:'task'|'kadai'|'note', days, lead, genre, start, lastDue }（repeat.js）
     settings: {
       budget: 50000,                         // 1か月の予算
       lastCat: { out: 'jisui', in: 'baito' }, // 前回選んだ種類（次回の初期値）

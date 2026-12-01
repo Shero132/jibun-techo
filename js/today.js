@@ -11,6 +11,8 @@ function carryCandidates(date) {
   const cur = peekDay(date);
   return prev.tasks.filter(t => {
     if (t.done) return false;
+    // くりかえしのタスク（課題以外）は、その日になればまた入るので引き継がない
+    if (t.repeatId && !t.todoId) return false;
     if (t.todoId) {
       const todo = todoById(t.todoId);
       if (todo && todo.done) return false;
@@ -26,7 +28,9 @@ function taskRow(t) {
       <button class="check ${t.done ? 'on' : ''}" data-act="toggleTask" data-id="${t.id}" aria-label="達成"></button>
       <div class="item-main">
         <div class="item-title">${esc(t.title)}</div>
-        ${t.todoId ? '<div class="item-meta"><span class="tag todo">Todoから</span></div>' : ''}
+        ${t.todoId || t.repeatId ? `<div class="item-meta">
+          ${t.repeatId ? '<span class="tag rep">🔁 くりかえし</span>' : ''}
+          ${t.todoId ? '<span class="tag todo">Todoから</span>' : ''}</div>` : ''}
       </div>
       <button class="del" data-act="deleteTask" data-id="${t.id}" aria-label="削除">×</button>
     </div>`;
@@ -60,6 +64,7 @@ function renderToday() {
   const pct = tasks.length ? Math.round((doneN / tasks.length) * 100) : 0;
   const carry = carryCandidates(d);
   const evs = eventsOn(d);
+  const notes = repeatsOn(d).filter(r => r.kind === 'note');
   const outs = moneyOn(d).filter(x => x.kind === 'out');
 
   return `
@@ -70,9 +75,10 @@ function renderToday() {
     </div>
     ${isToday ? '' : '<button class="link center" data-act="dayToday">今日に戻る</button>'}
 
-    ${evs.length ? `
+    ${evs.length || notes.length ? `
       <section class="card">
         <div class="card-head"><h2>予定</h2></div>
+        ${notes.length ? `<div class="note-chips">${notes.map(r => `<span class="note-chip">📌 ${esc(r.title)}</span>`).join('')}</div>` : ''}
         <div class="list">${evs.map(e => eventRow(e, false)).join('')}</div>
       </section>` : ''}
 
@@ -90,6 +96,7 @@ function renderToday() {
       <div class="btn-row">
         <button class="btn soft small" data-act="pickFromTodo">Todoから選ぶ</button>
         ${carry.length ? `<button class="btn soft small" data-act="carryOver">前日の残り${carry.length}件を引き継ぐ</button>` : ''}
+        <button class="btn soft small" data-act="openWeek">🔁 くりかえし</button>
       </div>
     </section>
 

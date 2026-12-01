@@ -3,10 +3,10 @@
    ネットにつながっているときは最新版を取りに行き、
    つながっていないときは保存しておいたものを使う。
    ========================================================= */
-const CACHE = 'jibun-techo-v1';
+const CACHE = 'jibun-techo-v2';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
-  'js/core.js', 'js/store.js', 'js/todo.js', 'js/today.js', 'js/calendar.js',
+  'js/core.js', 'js/store.js', 'js/todo.js', 'js/today.js', 'js/calendar.js', 'js/repeat.js',
   'js/money.js', 'js/memo.js', 'js/settings.js', 'js/main.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];

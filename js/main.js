@@ -10,6 +10,8 @@ const ui = {
   lastToday: todayStr(),
   calMonth: todayStr().slice(0, 7),
   calSel: todayStr(),
+  calMode: 'month',            // カレンダーの表示：'month'（月）か 'week'（週）
+  calWeek: weekStart(todayStr()), // 週間カレンダーで見ている週の月曜日
   moneyMonth: todayStr().slice(0, 7),
   todoGenre: 'all',
   showDoneTodos: false,
@@ -25,6 +27,7 @@ const VIEWS = {
 
 function render() {
   flushJournal();
+  applyRepeats(); // くりかえしのタスク・Todoを自動で入れる
   const v = VIEWS[ui.tab];
   $('#title').textContent = v.title;
   $('#view').innerHTML = v.render();
@@ -86,6 +89,7 @@ document.addEventListener('visibilitychange', () => {
     // 開きっぱなしで日付が変わったら、「今日」を新しい日にする
     if (ui.day === ui.lastToday) ui.day = t;
     if (ui.calSel === ui.lastToday) ui.calSel = t;
+    if (ui.calWeek === weekStart(ui.lastToday)) ui.calWeek = weekStart(t);
     ui.lastToday = t;
     if ($('#sheet-wrap').hidden) render();
   }
