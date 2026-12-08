@@ -3,7 +3,7 @@
    ネットにつながっているときは最新版を取りに行き、
    つながっていないときは保存しておいたものを使う。
    ========================================================= */
-const CACHE = 'jibun-techo-v2';
+const CACHE = 'jibun-techo-v4';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/core.js', 'js/store.js', 'js/todo.js', 'js/today.js', 'js/calendar.js', 'js/repeat.js',

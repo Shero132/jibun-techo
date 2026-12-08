@@ -27,6 +27,6 @@ const seed=`<script>
 })();
 </script>`;
 html=html.replace('<head>','<head><base href="'+base+'">').replace('<script src="js/core.js">',seed+'\n<script src="js/core.js">');
-html=html.replace('</body>',`<script>const q=new URLSearchParams(location.search).get('open'); if(q==='money')ACTIONS.newMoney({dataset:{}}); if(q==='settings')openSettings(); if(q==='workout')openWorkoutSheet(todayStr()); if(q==='pick')openPickSheet(); if(q==='week'){ui.calMode='week';render();} if(q==='repeat')openRepeatSheet('r2'); if(q==='newrepeat')openRepeatSheet(); if(q==='cal'){ui.calSel=addDays(todayStr(),-1);render();}</script></body>`);
+html=html.replace('</body>',`<script>const q=new URLSearchParams(location.search).get('open'); if(q==='money')ACTIONS.newMoney({dataset:{}}); if(q==='settings')openSettings(); if(q==='workout')openWorkoutSheet(todayStr()); if(q==='pick')openPickSheet(); if(q==='week'){ui.calMode='week';render();} if(q==='repeat')openRepeatSheet('r2'); if(q==='newrepeat')openRepeatSheet(); if(q==='ai'){go('memo');openAiMemoSheet();} if(q==='cal'){ui.calSel=addDays(todayStr(),-1);render();}</script></body>`);
 fs.writeFileSync(out,html);
 console.log(base);

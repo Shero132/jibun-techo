@@ -351,6 +351,10 @@ main { max-width: 560px; margin: 0 auto; padding: 4px 14px 0; }
 .memo-foot .sub { flex: 1; font-size: 12px; }
 .memo.done .memo-text { text-decoration: line-through; color: var(--sub); }
 .memo.done { opacity: 0.6; }
+.ai-btn { margin: -2px 0 14px; }
+.sheet .chips.ai-chips { margin: 6px 0 10px; }
+.ai-text { width: 100%; font-size: 13px; line-height: 1.55; background: #fff; }
+.btn.grow { flex: 1; }
 
 /* ---- 下から出る入力画面 ---- */
 #sheet-wrap { position: fixed; inset: 0; z-index: 50; }

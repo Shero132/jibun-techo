@@ -72,6 +72,15 @@
   go('memo');
   submit('addMemo', { text: '<img src=x onerror=alert(1)>' });
   ok('入力した記号がそのまま文字として出る', !document.querySelector('.memo img'));
+  // メモをAIに整理してもらう文章
+  click('[data-act="openAiMemo"]');
+  const aiText = () => document.querySelector('#ai-memo-text').value;
+  ok('AI用の文章にまだのメモが入る', aiText().includes('NotionとObsidianの違い') && aiText().includes('   あとで調べる') && aiText().includes('<img src=x'));
+  ok('AI用の文章に済みのメモは入らない（最初）', !aiText().includes('シャンプー切れそう'));
+  click('[data-act="aiMemoDone"][data-v="1"]');
+  ok('「済みのメモも入れる」で済みも入る', aiText().includes('（済み）\n   シャンプー切れそう'));
+  click('[data-act="aiMemoDone"][data-v="0"]');
+  click('[data-act="closeSheet"]');
   // ---- くりかえし ----
   ok('くりかえしタスクが今日に自動で入る', DB.days[t].tasks.filter(x => x.repeatId === 'r1').length === 1);
   const r2todos = () => DB.todos.filter(x => x.repeatId === 'r2');
